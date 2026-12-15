@@ -7,7 +7,7 @@ const CART_STORAGE_KEY = 'techpoint-cart';
 const FAVORITES_STORAGE_KEY = 'techpoint-favorites';
 const PROMO_STORAGE_KEY = 'techpoint-promo';
 
-export const PROMO_CODES = {
+const PROMO_CODES = {
   TECH10: 0.10,
   STUDENT15: 0.15,
 };

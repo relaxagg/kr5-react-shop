@@ -9,11 +9,18 @@ export function useProduct(productId) {
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
 
-  useEffect(() => {
-    let cancelled = false;
+  // Если id изменился без размонтирования страницы, сбрасываем состояние
+  // прямо при рендере (рекомендованный паттерн React вместо useEffect).
+  const [prevProductId, setPrevProductId] = useState(productId);
+  if (prevProductId !== productId) {
+    setPrevProductId(productId);
+    setProduct(null);
     setLoading(true);
     setError('');
-    setProduct(null);
+  }
+
+  useEffect(() => {
+    let cancelled = false;
 
     getProductById(productId)
       .then((data) => {
@@ -32,7 +39,11 @@ export function useProduct(productId) {
     };
   }, [productId, attempt]);
 
-  const reload = useCallback(() => setAttempt((value) => value + 1), []);
+  const reload = useCallback(() => {
+    setLoading(true);
+    setError('');
+    setAttempt((value) => value + 1);
+  }, []);
 
   return { product, loading, error, reload };
 }

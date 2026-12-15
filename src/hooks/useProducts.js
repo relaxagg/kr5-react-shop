@@ -12,8 +12,6 @@ export function useProducts() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError('');
 
     getProducts()
       .then((data) => {
@@ -32,7 +30,11 @@ export function useProducts() {
     };
   }, [attempt]);
 
-  const reload = useCallback(() => setAttempt((value) => value + 1), []);
+  const reload = useCallback(() => {
+    setLoading(true);
+    setError('');
+    setAttempt((value) => value + 1);
+  }, []);
 
   return { products, loading, error, reload };
 }
