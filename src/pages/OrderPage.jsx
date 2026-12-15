@@ -52,14 +52,14 @@ export function OrderPage() {
 
   // Если после загрузки списка выбранный id оказался несуществующим
   // (например, /order?product=999), сбрасываем выбор товара.
-  useEffect(() => {
-    if (loading) return;
-    setValues((current) => {
-      if (current.product === '') return current;
-      const exists = products.some((product) => String(product.id) === current.product);
-      return exists ? current : { ...current, product: '' };
-    });
-  }, [loading, products]);
+  // Корректировка состояния прямо при рендере — рекомендованный паттерн React.
+  if (
+    !loading &&
+    values.product !== '' &&
+    !products.some((product) => String(product.id) === values.product)
+  ) {
+    setValues((current) => ({ ...current, product: '' }));
+  }
 
   // Черновик сохраняется при каждом изменении формы (кроме экрана успеха).
   useEffect(() => {
